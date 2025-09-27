@@ -1,4 +1,3 @@
-export * from "./dark";
-export * from "./light";
-export * from "./blackA";
-export * from "./whiteA";
+export * from './utility'
+export { ColorEnum } from "./model";
+export type { ModesType } from "./model";

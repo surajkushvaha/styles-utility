@@ -1,34 +1,84 @@
 {
-  "name": "@radix-ui/colors",
-  "version": "3.0.0",
+  "name": "styles-utility",
+  "version": "1.0.0",
+  "description": "Modern fork of Radix UI Colors - Lightweight runtime theme library with OKLCH colors, lazy loading, and cross-framework compatibility. 92% smaller bundle (6.3KB).",
+  "type": "module",
+  "author": "Suraj Kushvaha <Private>",
   "contributors": [
-    "Colm Tuite <colm@workos.com>",
-    "Vlad Moroz <vlad@workos.com>"
+    "Colm Tuite <colm@workos.com> (Original Radix UI Colors creator)",
+    "Vlad Moroz <vlad@workos.com> (Original Radix UI Colors co-creator)",
+    "Suraj Kushvaha <Private> (Fork enhancements: Bun migration, OKLCH conversion, runtime system, performance optimization)"
   ],
-  "main": "index.js",
-  "module": "index.mjs",
-  "types": "types/index.d.ts",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "yarn clean && yarn && rollup -c && yarn build-css-modules",
-    "build-css-modules": "node ./scripts/build-css-modules.js",
-    "prepublishOnly": "yarn build",
-    "postpublish": "yarn clean",
+    "build": "bun run clean && bun install && bun run build-ts",
+    "build-ts": "tsc && bun build src/index.ts --target browser --format cjs --outfile dist/index.js --minify && bun build src/index.ts --target browser --format esm --outfile dist/index.mjs --minify",
+    "build-css-modules": "bun run ./scripts/build-css-modules.js",
+    "dev": "bun run build-ts --watch",
+    "test": "bun test",
+    "prepare": "bun run build-ts",
     "clean": "git clean -fdX"
   },
   "keywords": [
+    "radix-ui",
+    "radix-colors",
+    "fork",
+    "theme",
+    "colors",
+    "css-variables",
+    "oklch",
     "radix",
-    "colors"
+    "bun",
+    "typescript",
+    "runtime-themes",
+    "lazy-loading",
+    "cross-framework",
+    "lightweight",
+    "design-system",
+    "css-custom-properties",
+    "color-palette",
+    "dark-mode",
+    "light-mode",
+    "performance",
+    "bundle-optimization"
   ],
-  "sideEffects": false,
-  "publishConfig": {
-    "access": "public"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/surajkushvaha/colors.git"
   },
+  "bugs": {
+    "url": "https://github.com/surajkushvaha/colors/issues"
+  },
+  "homepage": "https://github.com/surajkushvaha/colors#readme",
+  "engines": {
+    "bun": ">=1.0.0",
+    "node": ">=18.0.0"
+  },
+  "sideEffects": false,
   "devDependencies": {
-    "@rollup/plugin-typescript": "^8.2.1",
-    "@types/node": "^15.0.3",
-    "rollup": "^2.48.0",
-    "tslib": "^2.2.0",
-    "typescript": "^4.2.4"
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
   },
   "license": "MIT"
 }

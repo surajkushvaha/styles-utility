@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styles Utility - Demo</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .demo-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border: 1px solid var(--border-default);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        
+        button {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        button:hover {
+            transform: translateY(-1px);
+        }
+        
+        .color-palette {
+            display: grid;
+            /* grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); */
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .color-demo {
+            height: 60px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 style="color: var(--text-primary); margin-bottom: 0.5rem;">Styles Utility Demo</h1>
+            <p style="color: var(--text-secondary); margin-top: 0;">
+                A lightweight runtime theme library with OKLCH colors and lazy loading
+            </p>
+        </header>
+        
+        <div class="demo-section">
+            <h2 style="color: var(--text-primary);">Theme Controls</h2>
+            <div class="button-group" id="theme-controls">
+                <!-- Buttons will be added by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2 style="color: var(--text-primary);">Color Themes</h2>
+            <div class="button-group" id="color-controls">
+                <!-- Buttons will be added by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2 style="color: var(--text-primary);">All Available Colors</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                🎨 All 29 color palettes are loaded with memory optimization! Use any color: 
+                <code style="background: var(--bg-tertiary); padding: 0.2rem 0.4rem; border-radius: 4px;">var(--red-9)</code>, 
+                <code style="background: var(--bg-tertiary); padding: 0.2rem 0.4rem; border-radius: 4px;">var(--blue-3)</code>, 
+                <code style="background: var(--bg-tertiary); padding: 0.2rem 0.4rem; border-radius: 4px;">var(--green-a5)</code>
+                <br><small>⚡ Processed in batches for optimal memory usage</small>
+            </p>
+            <div class="color-palette" id="color-palette">
+                <!-- Color swatches will be added by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2 style="color: var(--text-primary);">Semantic Colors</h2>
+            <div class="button-group" id="semantic-colors">
+                <!-- Semantic color examples will be added by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2 style="color: var(--text-primary);">Typography Scale</h2>
+            <div id="typography-demo">
+                <!-- Typography examples will be added by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="./example.js"></script>
+</body>
+</html>
